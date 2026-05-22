@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .container{
+      width:90%;
+      max-width:700px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      border:1px solid rgba(255,255,255,0.3);
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+      color:white;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+      position:relative;
+      z-index:2;
+    }
+
+    .title{
+      font-size:3rem;
+      font-weight:700;
+      margin-bottom:15px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .subtitle{
+      font-size:1.2rem;
+      margin-bottom:25px;
+      opacity:0.95;
+    }
+
+    .message{
+      font-size:1rem;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      padding:14px 30px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#ff4f81;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:1rem;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:#ff4f81;
+      color:white;
+    }
+
+    .hidden-message{
+      margin-top:25px;
+      font-size:1rem;
+      line-height:1.7;
+      display:none;
+      animation: fadeIn 1s ease;
+    }
+
+    /* Balloon */
+    .balloon{
+      position:absolute;
+      bottom:-150px;
+      width:80px;
+      animation: balloon 10s infinite ease-in;
+      opacity:0.8;
+    }
+
+    .balloon:nth-child(1){
+      left:10%;
+      animation-duration:9s;
+    }
+
+    .balloon:nth-child(2){
+      left:30%;
+      animation-duration:12s;
+    }
+
+    .balloon:nth-child(3){
+      left:50%;
+      animation-duration:10s;
+    }
+
+    .balloon:nth-child(4){
+      left:70%;
+      animation-duration:11s;
+    }
+
+    .balloon:nth-child(5){
+      left:85%;
+      animation-duration:13s;
+    }
+
+    @keyframes balloon{
+      0%{
+        transform:translateY(0);
+      }
+      100%{
+        transform:translateY(-120vh);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    @media(max-width:600px){
+      .title{
+        font-size:2.2rem;
+      }
+
+      .container{
+        padding:30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Balon -->
+  <img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+  <img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+  <img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+  <img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+  <img class="balloon" src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+
+  <div class="container">
+    <h1 class="title">Happy Birthday 🎉</h1>
+
+    <p class="subtitle">
+      Untuk perempuan hebat yang selalu berjuang setiap hari ✨
+    </p>
+
+    <p class="message">
+      Selamat ulang tahun yaa 💖 <br><br>
+
+      Semoga semua kerja keras, perjuangan, dan lelahmu
+      bisa terbayar dengan kebahagiaan yang besar.
+      Tetap jadi perempuan kuat, mandiri,
+      dan penuh semangat seperti sekarang 🌸
+    </p>
+
+    <button class="btn" onclick="showMessage()">
+      Klik Ucapan Spesial 💌
+    </button>
+
+    <div class="hidden-message" id="specialMessage">
+      Terima kasih sudah menjadi seseorang yang hebat sejauh ini.
+      Semoga di umur yang baru,
+      kariermu semakin sukses,
+      rezekimu semakin lancar,
+      kesehatan selalu terjaga,
+      dan hatimu selalu dipenuhi kebahagiaan 💕<br><br>
+
+      Jangan lupa istirahat,
+      jangan terlalu keras pada diri sendiri,
+      karena kamu juga pantas bahagia 🌷
+    </div>
+  </div>
+
+  <script>
+    function showMessage(){
+      const msg = document.getElementById("specialMessage");
+
+      if(msg.style.display === "block"){
+        msg.style.display = "none";
+      }else{
+        msg.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
